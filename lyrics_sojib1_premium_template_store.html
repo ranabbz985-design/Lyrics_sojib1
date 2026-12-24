@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyrics_sojib1 — Premium Avee Player .VIZ Template Store</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri (Bengali) + Poppins (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Poppins', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#080c17',
+              900: '#0d1323',
+              800: '#11172a',
+              700: '#18203a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #080c17;
+      color: #f1f5f9;
+      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient indigo & purple radial glows matching reference video */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 10%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 85% 20%, rgba(139, 92, 246, 0.15), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 90%, rgba(59, 130, 246, 0.12), transparent 65%);
+    }
+
+    /* Sleek dark slate/navy card */
+    .store-card {
+      background-color: #11172a;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .store-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Electric blue-to-purple gradient button */
+    .btn-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gradient:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.55);
+      transform: translateY(-1px);
+    }
+    .btn-gradient:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Animated audio equalizer bars for default previews */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.25); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(1) { animation-delay: 0.05s; animation-duration: 0.9s; }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 1.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.1s; animation-duration: 0.8s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.35s; animation-duration: 1.1s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.15s; animation-duration: 0.95s; }
+    .eq-bar:nth-child(6) { animation-delay: 0.28s; animation-duration: 1.05s; }
+    .eq-bar:nth-child(7) { animation-delay: 0.08s; animation-duration: 0.88s; }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    .viz-ring {
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.22s ease-out forwards;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #080c17; }
+    ::-webkit-scrollbar-thumb { background: #263052; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-violet-500/40 selection:text-white">
+  <!-- Ambient Glow Layer -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Header (Clean Customer View — No Public Manage/Add Button) -->
+  <header class="sticky top-0 z-40 border-b border-indigo-500/20 bg-[#080c17]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Name -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+            Lyrics_<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">sojib1</span>
+          </div>
+          <div class="text-[10px] tracking-[0.16em] text-slate-400 uppercase font-medium">
+            Premium Template Store
+          </div>
+        </div>
+      </a>
+
+      <!-- Clean Navigation Links -->
+      <nav class="flex items-center gap-1.5 sm:gap-3">
+        <a
+          href="#templates"
+          class="text-xs sm:text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-indigo-500/15 transition"
+        >
+          Templates
+        </a>
+        <a
+          href="#payment"
+          class="text-xs sm:text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-indigo-500/15 transition"
+        >
+          Payment
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <!-- Hero Section -->
+    <section class="pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-violet-300 uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-violet-400 animate-pulse"></span>
+        Premium Avee Player Collection
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-white max-w-3xl mx-auto mb-5 font-bengali">
+        আপনার মিউজিক ভিজ্যুয়ালকে দিন
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400">
+          প্রিমিয়াম লুক
+        </span>
+      </h1>
+
+      <p class="font-bengali text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+        Avee Player-এর জন্য সেরা ও হাই-কোয়ালিটি <strong class="text-white">.VIZ Template</strong> বেছে নিন।
+        সহজেই bKash বা Nagad-এ পেমেন্ট করে WhatsApp-এ অর্ডার ও পেমেন্টের স্ক্রিনশট পাঠিয়ে ইনস্ট্যান্ট ফাইল বুঝে নিন।
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="#templates"
+          class="btn-gradient font-bengali px-7 py-3 rounded-xl text-sm sm:text-base font-bold inline-flex items-center gap-2"
+        >
+          <span>টেমপ্লেট দেখুন</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a
+          href="#payment"
+          class="font-bengali px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-slate-200 bg-[#11172a] border border-indigo-500/25 hover:border-violet-400/60 hover:text-white transition"
+        >
+          পেমেন্ট নিয়ম
+        </a>
+      </div>
+    </section>
+
+    <!-- Secret Admin Toolbar (Hidden for regular customers; appears only after PIN unlock) -->
+    <div
+      id="adminToolbar"
+      class="hidden mb-8 p-4 rounded-2xl bg-[#11172a] border border-violet-500/40 shadow-lg shadow-indigo-900/30 flex-col sm:flex-row items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2.5 font-bengali">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-sm font-bold text-white">অ্যাডমিন প্যানেল চালু আছে</span>
+        <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/30">
+          Owner Mode
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 font-bengali">
+        <button
+          type="button"
+          onclick="openEditModal(null)"
+          class="btn-gradient px-3.5 py-2 rounded-xl text-xs font-bold"
+        >
+          + নতুন টেমপ্লেট যোগ করুন
+        </button>
+        <button
+          type="button"
+          onclick="exportTemplatesJson()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/35 transition"
+        >
+          কোড এক্সপোর্ট / কপি
+        </button>
+        <button
+          type="button"
+          onclick="resetToDefaults()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-700/40 hover:bg-slate-700/60 text-slate-200 border border-slate-500/30 transition"
+        >
+          ডিফল্ট রিস্টোর
+        </button>
+        <button
+          type="button"
+          onclick="adminLogout()"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition"
+        >
+          লগআউট
+        </button>
+      </div>
+    </div>
+
+    <!-- Templates Section -->
+    <section id="templates" class="scroll-mt-20">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1.5">
+          Premium Templates
+        </h2>
+        <p class="font-bengali text-sm sm:text-base text-slate-400">
+          আপনার পছন্দের ডিজাইন নির্বাচন করুন
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryTabs" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+
+      <!-- Responsive Template Grid -->
+      <div
+        id="templateGrid"
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"
+      ></div>
+    </section>
+
+    <!-- Dedicated Payment Section -->
+    <section id="payment" class="scroll-mt-20 mt-16 sm:mt-20">
+      <div class="text-center mb-8">
+        <span class="text-[11px] font-bold tracking-[0.2em] text-violet-400 uppercase">Easy Payment</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-bengali">
+          পেমেন্ট করার নিয়ম
+        </h2>
+        <p class="font-bengali text-xs sm:text-sm text-slate-400 max-w-xl mx-auto mt-1.5">
+          নিচের যেকোনো নম্বরে Send Money করে Transaction ID এবং পেমেন্ট স্ক্রিনশট সহ WhatsApp-এ অর্ডার করুন।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
+        <!-- bKash Card -->
+        <div class="store-card rounded-2xl p-6 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/15 border border-pink-500/35 text-pink-300 text-xs font-bold mb-3">
+            bKash (Personal)
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-wider text-white mb-4 select-all">
+            01854208349
+          </div>
+          <button
+            type="button"
+            onclick="copyNumber('01854208349', 'bKash')"
+            class="btn-gradient px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            নম্বর কপি করুন
+          </button>
+          <p class="font-bengali text-[11px] text-slate-400 mt-3">
+            পেমেন্ট করার আগে নম্বরটি ভালোভাবে মিলিয়ে নিন।
+          </p>
+        </div>
+
+        <!-- Nagad Card -->
+        <div class="store-card rounded-2xl p-6 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-300 text-xs font-bold mb-3">
+            Nagad (Personal)
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-wider text-white mb-4 select-all">
+            01854208349
+          </div>
+          <button
+            type="button"
+            onclick="copyNumber('01854208349', 'Nagad')"
+            class="btn-gradient px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            নম্বর কপি করুন
+          </button>
+          <p class="font-bengali text-[11px] text-slate-400 mt-3">
+            লেনদেন যাচাই করার পর আপনাকে .VIZ ফাইল পাঠানো হবে।
+          </p>
+        </div>
+      </div>
+
+      <p class="font-bengali text-center text-[11px] sm:text-xs text-slate-400 max-w-2xl mx-auto mt-6">
+        গুরুত্বপূর্ণ: শুধু স্ক্রিনশট দেখে পেমেন্ট নিশ্চিত করা হয় না। অফিসিয়াল অ্যাকাউন্টে টাকা জমা ও Transaction ID যাচাই করার পরই ফাইল ডেলিভারি দেওয়া হবে।
+      </p>
+    </section>
+  </main>
+
+  <!-- Clean Footer with Discreet Admin Lock Icon -->
+  <footer class="relative z-10 border-t border-indigo-500/20 bg-[#080c17]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 text-center">
+      <div class="text-sm font-bold text-slate-200 mb-1">
+        © 2026 Lyrics_sojib1 — Premium Avee Player .VIZ Templates
+      </div>
+      <p class="text-xs text-slate-400 flex items-center justify-center gap-1.5">
+        <span>Premium Avee Player Template Store</span>
+        <button
+          type="button"
+          onclick="openAdminLoginModal()"
+          aria-label="Owner Login"
+          title="Owner Login"
+          class="opacity-25 hover:opacity-90 transition text-slate-400 hover:text-violet-300 p-1 rounded"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+            <path d="M8 11V7a4 4 0 018 0v4"></path>
+          </svg>
+        </button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Order Modal (Customer Checkout) -->
+  <div
+    id="orderModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    onclick="handleModalBackdrop(event, 'orderModal')"
+  >
+    <div class="modal-animate store-card w-full max-w-md rounded-3xl p-5 sm:p-6 relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeModal('orderModal')"
+        aria-label="Close"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="mb-4 pr-8">
+        <span class="text-[10px] font-bold tracking-[0.18em] text-violet-400 uppercase">Order Checkout</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-white font-bengali">অর্ডার সম্পন্ন করুন</h3>
+      </div>
+
+      <!-- Selected Template Summary -->
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#080c17] border border-indigo-500/20 mb-4">
+        <div id="orderThumbWrap" class="w-16 h-12 rounded-xl overflow-hidden bg-indigo-950/60 border border-indigo-500/25 shrink-0 flex items-center justify-center">
+          <img id="orderThumbImg" src="" alt="" class="w-full h-full object-cover hidden" />
+          <svg id="orderThumbIcon" class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="orderTemplateName" class="text-sm font-bold text-white truncate">Template Name</div>
+          <div id="orderTemplatePrice" class="text-sm font-extrabold text-sky-400">৳99</div>
+        </div>
+      </div>
+
+      <!-- Payment Method Selector & Number -->
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-300 font-bengali mb-2">পেমেন্ট মাধ্যম নির্বাচন করুন</label>
+        <div class="grid grid-cols-2 gap-2 mb-2.5">
+          <button
+            type="button"
+            id="methodBkashBtn"
+            onclick="selectPaymentMethod('bKash')"
+            class="py-2 rounded-xl text-xs font-bold border transition"
+          >
+            bKash
+          </button>
+          <button
+            type="button"
+            id="methodNagadBtn"
+            onclick="selectPaymentMethod('Nagad')"
+            class="py-2 rounded-xl text-xs font-bold border transition"
+          >
+            Nagad
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#080c17] border border-indigo-500/25">
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">bKash / Nagad Personal</div>
+            <div class="text-sm font-extrabold text-white tracking-wider">01854208349</div>
+          </div>
+          <button
+            type="button"
+            onclick="copyNumber('01854208349', selectedMethod)"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-500/20 hover:bg-indigo-500/35 text-violet-200 border border-indigo-400/30 transition"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Info Form -->
+      <form onsubmit="submitWhatsAppOrder(event)" class="space-y-3 font-bengali">
+        <div>
+          <label for="customerName" class="block text-xs font-semibold text-slate-300 mb-1">আপনার নাম</label>
+          <input
+            id="customerName"
+            type="text"
+            required
+            placeholder="যেমন: সজিব আহমেদ"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white placeholder-slate-500"
+          />
+        </div>
+        <div>
+          <label for="customerPhone" class="block text-xs font-semibold text-slate-300 mb-1">আপনার ফোন / WhatsApp নম্বর</label>
+          <input
+            id="customerPhone"
+            type="tel"
+            required
+            placeholder="01XXXXXXXXX"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white placeholder-slate-500"
+          />
+        </div>
+        <div>
+          <label for="trxIdInput" class="block text-xs font-semibold text-slate-300 mb-1">Transaction ID (TrxID)</label>
+          <input
+            id="trxIdInput"
+            type="text"
+            placeholder="যেমন: BL58H9K2PQ"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white placeholder-slate-500 uppercase"
+          />
+        </div>
+        <button
+          type="submit"
+          class="btn-gradient w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 mt-1"
+        >
+          <span>WhatsApp-এ অর্ডার পাঠান</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Secret Admin PIN Login Modal -->
+  <div
+    id="adminLoginModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    onclick="handleModalBackdrop(event, 'adminLoginModal')"
+  >
+    <div class="modal-animate store-card w-full max-w-sm rounded-3xl p-6 relative">
+      <button
+        type="button"
+        onclick="closeModal('adminLoginModal')"
+        aria-label="Close"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-violet-400/35 flex items-center justify-center mx-auto mb-3 text-violet-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+            <path d="M8 11V7a4 4 0 018 0v4"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-violet-400 uppercase">Owner Access</span>
+        <h3 class="text-xl font-extrabold text-white font-bengali mt-0.5">অ্যাডমিন পিন দিন</h3>
+      </div>
+
+      <form onsubmit="handleAdminPinSubmit(event)" class="space-y-3 font-bengali">
+        <input
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          required
+          placeholder="পিন কোড লিখুন (ডিফল্ট: 1234)"
+          class="w-full px-4 py-3 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-center text-base tracking-[0.25em] text-white placeholder-slate-500"
+        />
+        <p id="adminPinError" class="hidden text-xs text-red-400 text-center bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
+          ভুল পিন কোড! আবার চেষ্টা করুন।
+        </p>
+        <button type="submit" class="btn-gradient w-full py-2.5 rounded-xl text-sm font-bold">
+          আনলক করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Template Modal (Admin Only) -->
+  <div
+    id="editModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    onclick="handleModalBackdrop(event, 'editModal')"
+  >
+    <div class="modal-animate store-card w-full max-w-md rounded-3xl p-5 sm:p-6 relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeModal('editModal')"
+        aria-label="Close"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 id="editModalTitle" class="text-lg font-extrabold text-white font-bengali mb-4 pr-8">
+        নতুন টেমপ্লেট যোগ করুন
+      </h3>
+
+      <form onsubmit="saveTemplate(event)" class="space-y-3.5 font-bengali">
+        <input id="editId" type="hidden" />
+
+        <!-- Image Preview & Upload -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">টেমপ্লেটের ছবি</label>
+          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#080c17] border border-dashed border-indigo-500/40 flex items-center justify-center mb-2">
+            <img id="editImgPreview" src="" alt="Preview" class="w-full h-full object-cover hidden" />
+            <div id="editImgPlaceholder" class="text-center px-4 text-xs text-slate-400">
+              গ্যালারি থেকে ছবি আপলোড করুন অথবা নিচে লিংক পেস্ট করুন
+            </div>
+            <button
+              type="button"
+              id="clearImgBtn"
+              onclick="clearEditImage()"
+              class="hidden absolute top-2 right-2 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-red-600/90 text-white hover:bg-red-500 transition"
+            >
+              ছবি মুছুন
+            </button>
+          </div>
+          <label class="block w-full text-center py-2 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-xs font-bold text-indigo-200 cursor-pointer transition mb-2">
+            গ্যালারি / ফাইল থেকে ছবি বাছাই করুন
+            <input id="editImageFile" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+          </label>
+          <input
+            id="editImageUrl"
+            type="url"
+            placeholder="অথবা ছবির লিংক (URL) পেস্ট করুন..."
+            oninput="handleImageUrlInput(this.value)"
+            class="w-full px-3 py-2 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-xs text-white placeholder-slate-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="editName" class="block text-xs font-semibold text-slate-300 mb-1">টেমপ্লেটের নাম</label>
+            <input
+              id="editName"
+              type="text"
+              required
+              placeholder="যেমন: Golden Beat"
+              class="w-full px-3 py-2 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="editPrice" class="block text-xs font-semibold text-slate-300 mb-1">দাম (৳ BDT)</label>
+            <input
+              id="editPrice"
+              type="number"
+              min="1"
+              required
+              placeholder="149"
+              class="w-full px-3 py-2 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="editCategory" class="block text-xs font-semibold text-slate-300 mb-1">ক্যাটাগরি</label>
+          <select
+            id="editCategory"
+            class="w-full px-3 py-2 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white"
+          >
+            <option value="Bass Boost">Bass Boost</option>
+            <option value="Sad/Lofi">Sad/Lofi</option>
+            <option value="DJ Remix">DJ Remix</option>
+            <option value="Status">Status</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="editDesc" class="block text-xs font-semibold text-slate-300 mb-1">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
+          <input
+            id="editDesc"
+            type="text"
+            placeholder="যেমন: ডিপ বেস ও নিওন গ্লো ইফেক্ট"
+            class="w-full px-3 py-2 rounded-xl bg-[#080c17] border border-indigo-500/25 focus:border-violet-400 focus:outline-none text-sm text-white"
+          />
+        </div>
+
+        <button type="submit" class="btn-gradient w-full py-2.5 rounded-xl text-sm font-bold mt-1">
+          সেভ করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-xl bg-[#11172a] border border-violet-400/50 text-white text-xs sm:text-sm font-bengali font-semibold shadow-xl shadow-black/60 whitespace-nowrap"
+  >
+    <span id="toastMsg">কপি করা হয়েছে!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORE CONFIGURATION (সহজেই এখান থেকে পরিবর্তন করতে পারবেন)
+    // =========================================================================
+    const STORE_WHATSAPP_NUMBER = '8801854208349'; // Country code + WhatsApp number
+    const PAYMENT_NUMBER = '01854208349';          // bKash & Nagad number
+    const ADMIN_PIN = '1234';                      // Secret Owner PIN (change as needed)
+    const STORAGE_KEY = 'lyrics_sojib1_templates_v1';
+
+    const CATEGORIES = ['সবগুলো', 'Bass Boost', 'Sad/Lofi', 'DJ Remix', 'Status'];
+
+    // 14 Default Avee Player .VIZ Templates
+    const defaultTemplates = [
+      { id: 1, name: 'Electric Pulse', category: 'Bass Boost', price: 99, desc: 'ডিপ বেস ও ব্লু গ্লো স্পেকট্রাম', image: '', accent: '#60a5fa' },
+      { id: 2, name: 'Midnight Wave', category: 'Sad/Lofi', price: 120, desc: 'স্মুথ লো-ফাই ওয়েভ অ্যানিমেশন', image: '', accent: '#a78bfa' },
+      { id: 3, name: 'Purple Wave', category: 'Sad/Lofi', price: 99, desc: 'ড্রিম পার্পল লিরিক্স স্ট্যাটাস', image: '', accent: '#c084fc' },
+      { id: 4, name: 'Black Shadow', category: 'Status', price: 199, desc: 'প্রিমিয়াম ডার্ক শ্যাডো ভিজ্যুয়ালাইজার', image: '', accent: '#818cf8' },
+      { id: 5, name: 'Love Music', category: 'Sad/Lofi', price: 99, desc: 'রোমান্টিক লিরিক্স ও সফট গ্লো', image: '', accent: '#f472b6' },
+      { id: 6, name: 'Bass Boost Pro', category: 'Bass Boost', price: 149, desc: 'এক্সট্রিম পার্টি বিট শেক ইফেক্ট', image: '', accent: '#38bdf8' },
+      { id: 7, name: 'Dark Night', category: 'Sad/Lofi', price: 149, desc: 'নাইট মুড স্যাড স্ট্যাটাস টেমপ্লেট', image: '', accent: '#94a3b8' },
+      { id: 8, name: 'Royal King', category: 'DJ Remix', price: 149, desc: 'হাই এনার্জি ডিজে রিমিক্স ড্রপ', image: '', accent: '#fbbf24' },
+      { id: 9, name: 'Pink Dream', category: 'Status', price: 99, desc: 'নিওন পিঙ্ক ও পার্পল রিং', image: '', accent: '#e879f9' },
+      { id: 10, name: 'Golden Beat', category: 'DJ Remix', price: 120, desc: 'সার্কেল বিট সিঙ্ক স্পেকট্রাম', image: '', accent: '#facc15' },
+      { id: 11, name: 'Rainbow Spectrum', category: 'DJ Remix', price: 89, desc: 'কালারফুল আরজিবি বার ইফেক্ট', image: '', accent: '#34d399' },
+      { id: 12, name: 'Pro Visualizer', category: 'Bass Boost', price: 149, desc: 'ইউটিউব কোয়ালিটি প্রো টেমপ্লেট', image: '', accent: '#60a5fa' },
+      { id: 13, name: 'DJ Master', category: 'DJ Remix', price: 120, desc: 'ক্লাব মিক্স ও হেভি বেস', image: '', accent: '#fb7185' },
+      { id: 14, name: 'Diamond Status', category: 'Status', price: 199, desc: 'আল্ট্রা ক্লিয়ার ডায়মন্ড পালস', image: '', accent: '#a5b4fc' },
+    ];
+
+    // Safe state loading from localStorage with try/catch
+    let templates = loadTemplates();
+    let currentCategory = 'সবগুলো';
+    let isAdminMode = false;
+    let selectedTemplate = null;
+    let selectedMethod = 'bKash';
+    let currentEditImageData = '';
+
+    function loadTemplates() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {
+        console.warn('localStorage load failed, using defaults:', err);
+      }
+      return JSON.parse(JSON.stringify(defaultTemplates));
+    }
+
+    function persistTemplates() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(templates));
+        return true;
+      } catch (err) {
+        console.warn('localStorage save failed:', err);
+        showToast('স্টোরেজ ফুল হয়ে গেছে! ছোট ছবি ব্যবহার করুন।');
+        return false;
+      }
+    }
+
+    // Escape HTML to prevent rendering issues
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render Category Pills
+    function renderCategoryTabs() {
+      const wrap = document.getElementById('categoryTabs');
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === currentCategory;
+        return `
+          <button
+            type="button"
+            onclick="filterCategory('${cat}')"
+            class="font-bengali px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition border ${
+              active
+                ? 'btn-gradient border-transparent'
+                : 'bg-[#11172a] text-slate-300 border-indigo-500/20 hover:border-violet-400/50 hover:text-white'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      renderCategoryTabs();
+      renderTemplates();
+    }
+
+    // Render Template Grid
+    function renderTemplates() {
+      const grid = document.getElementById('templateGrid');
+      const list =
+        currentCategory === 'সবগুলো'
+          ? templates
+          : templates.filter((t) => t.category === currentCategory);
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 store-card rounded-2xl font-bengali text-slate-400">
+            এই ক্যাটাগরিতে এখনো কোনো টেমপ্লেট নেই।
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((tpl, idx) => {
+          const hasImg = Boolean(tpl.image && tpl.image.trim());
+          const accent = tpl.accent || '#818cf8';
+          const previewHtml = hasImg
+            ? `
+              <img
+                src="${escapeHtml(tpl.image)}"
+                alt="${escapeHtml(tpl.name)}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#080c17]/75 via-transparent to-transparent pointer-events-none"></div>
+            `
+            : `
+              <div
+                class="viz-ring absolute w-16 h-16 rounded-full border-2"
+                style="border-color:${accent}; box-shadow: 0 0 22px ${accent}55;"
+              ></div>
+              <div class="relative z-10 flex items-end justify-center gap-1 h-9">
+                <span class="eq-bar w-1 h-full rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-2/3 rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-full rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-4/5 rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-3/5 rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-full rounded-full" style="background:${accent}"></span>
+                <span class="eq-bar w-1 h-1/2 rounded-full" style="background:${accent}"></span>
+              </div>
+            `;
+
+          const adminBtns = isAdminMode
+            ? `
+              <div class="grid grid-cols-2 gap-1.5 mt-2">
+                <button
+                  type="button"
+                  onclick="openEditModal(${tpl.id})"
+                  class="py-1.5 px-2 rounded-lg text-[10px] sm:text-[11px] font-bengali font-bold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/35 transition"
+                >
+                  ছবি/এডিট
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteTemplate(${tpl.id})"
+                  class="py-1.5 px-2 rounded-lg text-[10px] sm:text-[11px] font-bengali font-bold bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/35 transition"
+                >
+                  মুছুন
+                </button>
+              </div>
+            `
+            : '';
+
+          return `
+            <article class="group store-card rounded-2xl p-2.5 sm:p-3.5 flex flex-col">
+              <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-gradient-to-br from-[#0d1530] via-[#080c17] to-[#1a153a] border border-indigo-500/20 flex items-center justify-center mb-3">
+                ${previewHtml}
+                <span class="absolute top-2 right-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/70 text-violet-200 border border-violet-400/35 backdrop-blur-sm">
+                  .VIZ
+                </span>
+                <span class="absolute bottom-2 left-2 text-[9px] font-semibold px-2 py-0.5 rounded-full bg-black/70 text-slate-200 border border-white/15 backdrop-blur-sm">
+                  ${escapeHtml(tpl.category)}
+                </span>
+              </div>
+
+              <div class="px-0.5 mb-3 flex-1">
+                <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-1">
+                  ${idx + 1}. ${escapeHtml(tpl.name)}
+                </h3>
+                ${
+                  tpl.desc
+                    ? `<p class="font-bengali text-[10px] sm:text-[11px] text-slate-400 line-clamp-1 mt-0.5">${escapeHtml(tpl.desc)}</p>`
+                    : ''
+                }
+                <div class="text-sm sm:text-base font-extrabold text-sky-400 mt-1">
+                  ৳${tpl.price}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openOrderModal(${tpl.id})"
+                class="btn-gradient w-full py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide uppercase"
+              >
+                BUY NOW
+              </button>
+              ${adminBtns}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdrop(event, id) {
+      if (event.target && event.target.id === id) closeModal(id);
+    }
+
+    // Order Modal Logic
+    function openOrderModal(id) {
+      selectedTemplate = templates.find((t) => Number(t.id) === Number(id));
+      if (!selectedTemplate) return;
+
+      document.getElementById('orderTemplateName').textContent = selectedTemplate.name;
+      document.getElementById('orderTemplatePrice').textContent = `৳${selectedTemplate.price}`;
+      document.getElementById('trxIdInput').value = '';
+
+      const img = document.getElementById('orderThumbImg');
+      const icon = document.getElementById('orderThumbIcon');
+      if (selectedTemplate.image) {
+        img.src = selectedTemplate.image;
+        img.classList.remove('hidden');
+        icon.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        icon.classList.remove('hidden');
+      }
+
+      selectPaymentMethod('bKash');
+      openModal('orderModal');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedMethod = method;
+      const bBtn = document.getElementById('methodBkashBtn');
+      const nBtn = document.getElementById('methodNagadBtn');
+      const activeCls = 'py-2 rounded-xl text-xs font-bold border border-violet-400 bg-indigo-500/25 text-white transition';
+      const idleCls = 'py-2 rounded-xl text-xs font-bold border border-indigo-500/20 bg-[#080c17] text-slate-400 hover:text-white transition';
+
+      bBtn.className = method === 'bKash' ? activeCls : idleCls;
+      nBtn.className = method === 'Nagad' ? activeCls : idleCls;
+    }
+
+    function submitWhatsAppOrder(event) {
+      event.preventDefault();
+      if (!selectedTemplate) return;
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const trx = document.getElementById('trxIdInput').value.trim();
+
+      let msg = `Hello Lyrics_sojib1!\n\nI want to order an Avee Player .VIZ Template:\n`;
+      msg += `• Template: ${selectedTemplate.name}\n`;
+      msg += `• Price: ৳${selectedTemplate.price}\n`;
+      msg += `• Payment Method: ${selectedMethod} (${PAYMENT_NUMBER})\n`;
+      if (name) msg += `• Name: ${name}\n`;
+      if (phone) msg += `• Phone: ${phone}\n`;
+      if (trx) msg += `• Transaction ID: ${trx}\n`;
+      msg += `\nI am sending the payment screenshot below. Please verify and deliver my .VIZ file.`;
+
+      const url = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeModal('orderModal');
+      showToast('WhatsApp অর্ডার পেজ খোলা হয়েছে!');
+    }
+
+    // Secret Admin PIN Flow
+    function openAdminLoginModal() {
+      if (isAdminMode) {
+        showToast('অ্যাডমিন প্যানেল ইতিমধ্যেই চালু আছে।');
+        return;
+      }
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminPinError').classList.add('hidden');
+      openModal('adminLoginModal');
+    }
+
+    function handleAdminPinSubmit(event) {
+      event.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === ADMIN_PIN) {
+        isAdminMode = true;
+        closeModal('adminLoginModal');
+        const toolbar = document.getElementById('adminToolbar');
+        toolbar.classList.remove('hidden');
+        toolbar.classList.add('flex');
+        renderTemplates();
+        showToast('অ্যাডমিন প্যানেল আনলক হয়েছে!');
+      } else {
+        document.getElementById('adminPinError').classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      isAdminMode = false;
+      const toolbar = document.getElementById('adminToolbar');
+      toolbar.classList.add('hidden');
+      toolbar.classList.remove('flex');
+      renderTemplates();
+      showToast('অ্যাডমিন প্যানেল থেকে লগআউট হয়েছে।');
+    }
+
+    // Add / Edit Template Logic
+    function openEditModal(id) {
+      if (!isAdminMode) return;
+      document.getElementById('editImageFile').value = '';
+
+      if (id === null) {
+        document.getElementById('editModalTitle').textContent = 'নতুন টেমপ্লেট যোগ করুন';
+        document.getElementById('editId').value = '';
+        document.getElementById('editName').value = '';
+        document.getElementById('editPrice').value = '149';
+        document.getElementById('editCategory').value = 'Status';
+        document.getElementById('editDesc').value = '';
+        document.getElementById('editImageUrl').value = '';
+        setEditPreview('');
+      } else {
+        const tpl = templates.find((t) => Number(t.id) === Number(id));
+        if (!tpl) return;
+        document.getElementById('editModalTitle').textContent = 'টেমপ্লেট / ছবি এডিট করুন';
+        document.getElementById('editId').value = tpl.id;
+        document.getElementById('editName').value = tpl.name || '';
+        document.getElementById('editPrice').value = tpl.price || 99;
+        document.getElementById('editCategory').value = tpl.category || 'Status';
+        document.getElementById('editDesc').value = tpl.desc || '';
+        document.getElementById('editImageUrl').value = tpl.image && !tpl.image.startsWith('data:') ? tpl.image : '';
+        setEditPreview(tpl.image || '');
+      }
+      openModal('editModal');
+    }
+
+    function setEditPreview(src) {
+      currentEditImageData = src || '';
+      const img = document.getElementById('editImgPreview');
+      const ph = document.getElementById('editImgPlaceholder');
+      const clr = document.getElementById('clearImgBtn');
+
+      if (currentEditImageData) {
+        img.src = currentEditImageData;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+        clr.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+        clr.classList.add('hidden');
+      }
+    }
+
+    function clearEditImage() {
+      document.getElementById('editImageFile').value = '';
+      document.getElementById('editImageUrl').value = '';
+      setEditPreview('');
+    }
+
+    // Resize image on canvas for safe localStorage persistence
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const maxW = 640;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            document.getElementById('editImageUrl').value = '';
+            setEditPreview(dataUrl);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } catch (err) {
+        showToast('ছবি প্রসেস করতে সমস্যা হয়েছে।');
+      }
+    }
+
+    function handleImageUrlInput(val) {
+      const trimmed = val.trim();
+      if (trimmed) setEditPreview(trimmed);
+      else if (!currentEditImageData.startsWith('data:')) setEditPreview('');
+    }
+
+    function saveTemplate(event) {
+      event.preventDefault();
+      const idVal = document.getElementById('editId').value;
+      const name = document.getElementById('editName').value.trim();
+      const price = parseInt(document.getElementById('editPrice').value, 10) || 99;
+      const category = document.getElementById('editCategory').value;
+      const desc = document.getElementById('editDesc').value.trim();
+      if (!name) return;
+
+      if (idVal) {
+        const idx = templates.findIndex((t) => String(t.id) === String(idVal));
+        if (idx !== -1) {
+          templates[idx] = { ...templates[idx], name, price, category, desc, image: currentEditImageData };
+        }
+      } else {
+        templates.unshift({
+          id: Date.now(),
+          name,
+          price,
+          category,
+          desc,
+          image: currentEditImageData,
+          accent: '#818cf8',
+        });
+      }
+
+      if (persistTemplates()) {
+        renderTemplates();
+        closeModal('editModal');
+        showToast(idVal ? 'টেমপ্লেট আপডেট হয়েছে!' : 'নতুন টেমপ্লেট যোগ হয়েছে!');
+      }
+    }
+
+    function deleteTemplate(id) {
+      if (!isAdminMode) return;
+      templates = templates.filter((t) => Number(t.id) !== Number(id));
+      persistTemplates();
+      renderTemplates();
+      showToast('টেমপ্লেট মুছে ফেলা হয়েছে।');
+    }
+
+    function resetToDefaults() {
+      if (!isAdminMode) return;
+      templates = JSON.parse(JSON.stringify(defaultTemplates));
+      persistTemplates();
+      currentCategory = 'সবগুলো';
+      renderCategoryTabs();
+      renderTemplates();
+      showToast('ডিফল্ট টেমপ্লেট রিস্টোর হয়েছে!');
+    }
+
+    // Export JSON helper for permanent hosting updates
+    function exportTemplatesJson() {
+      copyText(JSON.stringify(templates, null, 2), 'টেমপ্লেট কোড (JSON) কপি হয়েছে!');
+    }
+
+    // Clipboard Copy Helper
+    function copyNumber(number, label) {
+      copyText(number, `${label} নম্বর কপি হয়েছে: ${number}`);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('কপি করা যায়নি।');
+      }
+    }
+
+    // Toast Feedback
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // Escape key closes open modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('orderModal');
+        closeModal('adminLoginModal');
+        closeModal('editModal');
+      }
+    });
+
+    // Initial render
+    renderCategoryTabs();
+    renderTemplates();
+
+    // Auto-open Admin PIN modal if URL has #admin or ?admin=true
+    if (
+      window.location.hash === '#admin' ||
+      new URLSearchParams(window.location.search).get('admin') === 'true'
+    ) {
+      setTimeout(openAdminLoginModal, 350);
+    }
+  </script>
+</body>
+</html>
